@@ -13,7 +13,9 @@ let server;
 async function shot(page,name,target){
  const file=`lab${lab}-${name}.jpg`;
  const object=target||page;
- const options={path:path.join(out,file),type:'jpeg',quality:80};if(!target)options.fullPage=true;await object.screenshot(options);
+ const options={path:path.join(out,file),type:'jpeg',quality:80};if(!target)options.fullPage=lab!=='14';
+ const screenshot=await object.screenshot(options);
+ if(lab==='14'&&['02','03','05'].includes(name))assert.ok(screenshot.length>35000,'Capture Grafana vide ou incomplète');
  records.push({file,url:page.url(),captured_at:new Date().toISOString(),browser:'Chromium',environment:'Docker et GitHub Actions',commit:process.env.GITHUB_SHA});
  fs.writeFileSync(metaFile,JSON.stringify(records,null,2));
  console.log('Capture réelle enregistrée : '+file);
