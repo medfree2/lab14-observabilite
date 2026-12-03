@@ -1,0 +1,15 @@
+local.file_match "backends" {
+  path_targets = [
+    {__path__ = "/logs/spring/*.log", application = "spring"},
+    {__path__ = "/logs/express/*.log", application = "express"},
+    {__path__ = "/logs/laravel/*.log", application = "laravel"},
+  ]
+  sync_period = "5s"
+}
+loki.source.file "backends" {
+  targets = local.file_match.backends.targets
+  forward_to = [loki.write.local.receiver]
+}
+loki.write "local" {
+  endpoint { url = "http://loki:3100/loki/api/v1/push" }
+}

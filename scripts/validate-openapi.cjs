@@ -1,0 +1,1 @@
+const parser=require('@apidevtools/swagger-parser');(async()=>{for(const f of ['openapi/openapi.yaml','express-api/docs/openapi.yaml']){await parser.validate(f);console.log(f+' : valide');}})().catch(e=>{console.error(e.message);process.exit(1);});

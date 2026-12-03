@@ -1,0 +1,13 @@
+{
+  "name": "backend-labs-tools",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test:api": "node scripts/newman.cjs"
+  },
+  "devDependencies": {
+    "newman": "^6.2.1",
+    "newman-reporter-htmlextra": "^1.23.1",
+    "@apidevtools/swagger-parser": "^12.1.0"
+  }
+}

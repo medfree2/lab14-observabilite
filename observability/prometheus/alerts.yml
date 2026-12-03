@@ -1,0 +1,18 @@
+groups:
+  - name: disponibilite-et-erreurs
+    rules:
+      - alert: BackendIndisponible
+        expr: up{job=~"spring|express|laravel"} == 0
+        for: 15s
+        labels: {severity: critical}
+        annotations: {summary: 'API indisponible : {{ $labels.job }}'}
+      - alert: ErreursHTTP5xx
+        expr: sum by(application)(rate(http_server_requests_seconds_count{status=~"5.."}[5m]) or rate(http_requests_total{status=~"5.."}[5m])) / clamp_min(sum by(application)(rate(http_server_requests_seconds_count[5m]) or rate(http_requests_total[5m])), 0.001) > 0.05
+        for: 30s
+        labels: {severity: critical}
+        annotations: {summary: 'Plus de 5 % de réponses HTTP 5xx sur la fenêtre de 5 minutes'}
+      - alert: MemoireNodeElevee
+        expr: process_resident_memory_bytes{application="express"} / (512 * 1024 * 1024) > 0.85
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: 'Mémoire Node supérieure à 85 % de sa limite pendant 2 minutes'}

@@ -1,0 +1,9 @@
+node_modules
+vendor
+target
+.env
+.git
+storage/logs/*
+bootstrap/cache/*.php
+tests
+*.log

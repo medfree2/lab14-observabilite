@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: Laboratoire
+    orgId: 1
+    folder: Projet Backend - Observabilité
+    type: file
+    options: {path: /var/lib/grafana/dashboards}

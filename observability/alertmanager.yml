@@ -1,0 +1,13 @@
+global:
+  resolve_timeout: 1m
+route:
+  receiver: simulation-locale
+  group_by: [alertname]
+  group_wait: 5s
+  group_interval: 10s
+  repeat_interval: 1h
+receivers:
+  - name: simulation-locale
+    webhook_configs:
+      - url: http://notification-sink:8085/alerts
+        send_resolved: true

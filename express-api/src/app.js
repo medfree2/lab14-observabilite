@@ -1,0 +1,31 @@
+const express=require('express');
+const {observe}=require('./observability');
+const {timingSafeEqual}=require('node:crypto');
+const path=require('node:path');
+const fs=require('node:fs');
+const YAML=require('yaml');
+const swaggerUi=require('swagger-ui-express');
+const swaggerJSDoc=require('swagger-jsdoc');
+function createApp(db,key){
+ if(!key)throw new Error('API_KEY doit être configurée');
+ const app=express();app.disable('x-powered-by');app.use(express.json({limit:'16kb'}));db=observe(app,db);
+ const spec=YAML.parse(fs.readFileSync(path.join(__dirname,'../docs/openapi.yaml'),'utf8'));
+ const generated=swaggerJSDoc({definition:spec,apis:[]});
+ app.get('/openapi.json',(_req,res)=>res.json(generated));app.use('/api-docs',swaggerUi.serve,swaggerUi.setup(generated));
+ app.get('/api/health',async(_req,res,next)=>{try{await db.query('SELECT 1');res.json({status:'ok'});}catch(e){next(e);}});
+ app.use(['/api/products','/api/lab'],(req,res,next)=>{const actual=Buffer.from(req.get('Authorization')||'');const expected=Buffer.from('Bearer '+key);if(actual.length!==expected.length||!timingSafeEqual(actual,expected))return res.status(401).json({message:'Authentification requise'});next();});
+ if(process.env.LAB_INCIDENTS_ENABLED==='true')app.get('/api/lab/chain',async(_req,res,next)=>{try{const http=require('node:http');const data=await new Promise((resolve,reject)=>{http.get(process.env.SPRING_URL+'/api/health',r=>{let text='';r.on('data',c=>text+=c);r.on('end',()=>resolve(JSON.parse(text)));}).on('error',reject);});res.json({service:'express',spring:data});}catch(e){next(e);}});
+ const input=(v,priceOnly=false)=>v&&typeof v==='object'&&!Array.isArray(v)&&(priceOnly||(typeof v.name==='string'&&v.name.trim().length>0&&v.name.length<=255))&&typeof v.price==='number'&&Number.isFinite(v.price)&&v.price>=0&&v.price<=99999999.99&&Math.abs(v.price*100-Math.round(v.price*100))<0.000001;
+ const validId=id=>/^[1-9]\d*$/.test(id)&&Number.isSafeInteger(Number(id));
+ const project=p=>({id:Number(p.id),name:p.name,price:Number(p.price)});
+ const find=async(id,res)=>{if(!validId(id)){res.status(404).json({message:'Produit introuvable'});return null;}const [rows]=await db.execute('SELECT id,name,price FROM products WHERE id=?',[id]);if(!rows.length){res.status(404).json({message:'Produit introuvable'});return null;}return rows[0];};
+ app.get('/api/products',async(_req,res,next)=>{try{const [rows]=await db.query('SELECT id,name,price FROM products ORDER BY id');res.json(rows.map(project));}catch(e){next(e);}});
+ app.get('/api/products/:id',async(req,res,next)=>{try{const p=await find(req.params.id,res);if(p)res.json(project(p));}catch(e){next(e);}});
+ app.post('/api/products',async(req,res,next)=>{try{if(!input(req.body))return res.status(400).json({message:'Données invalides'});const [r]=await db.execute('INSERT INTO products(name,price) VALUES (?,?)',[req.body.name,req.body.price]);res.status(201).json({id:r.insertId,name:req.body.name,price:req.body.price});}catch(e){next(e);}});
+ app.put('/api/products/:id',async(req,res,next)=>{try{if(!input(req.body))return res.status(400).json({message:'Données invalides'});if(!await find(req.params.id,res))return;await db.execute('UPDATE products SET name=?,price=? WHERE id=?',[req.body.name,req.body.price,req.params.id]);res.json({id:Number(req.params.id),name:req.body.name,price:req.body.price});}catch(e){next(e);}});
+ app.patch('/api/products/:id/price',async(req,res,next)=>{try{if(!input(req.body,true))return res.status(400).json({message:'Prix invalide'});const p=await find(req.params.id,res);if(!p)return;await db.execute('UPDATE products SET price=? WHERE id=?',[req.body.price,req.params.id]);res.json({id:Number(p.id),name:p.name,price:req.body.price});}catch(e){next(e);}});
+ app.delete('/api/products/:id',async(req,res,next)=>{try{if(!await find(req.params.id,res))return;await db.execute('DELETE FROM products WHERE id=?',[req.params.id]);res.status(204).end();}catch(e){next(e);}});
+ app.use((err,_req,res,_next)=>{res.status(err.type==='entity.parse.failed'?400:500).json({message:err.type==='entity.parse.failed'?'JSON invalide':'Erreur interne'});});
+ return app;
+}
+module.exports={createApp};

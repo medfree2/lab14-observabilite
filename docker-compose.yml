@@ -1,0 +1,245 @@
+name: lab14-observabilite
+x-api-environment:
+  DB_CONNECTION: mysql
+  DB_HOST: mysql
+  DB_PORT: 3306
+  DB_DATABASE: products_db
+  DB_USERNAME: lab_user
+  DB_PASSWORD: ${DB_PASSWORD:?Exécuter scripts/setup.py}
+  API_KEY: ${API_KEY:?Exécuter scripts/setup.py}
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Exécuter scripts/setup.py}
+      MYSQL_DATABASE: products_db
+      MYSQL_USER: lab_user
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Exécuter scripts/setup.py}
+    volumes:
+    - mysql-data:/var/lib/mysql
+    - ./sql/init.sql:/docker-entrypoint-initdb.d/01-products.sql:ro
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - mysqladmin ping -h 127.0.0.1 --silent
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    mem_limit: 768m
+  spring-api:
+    build: ./spring-api
+    image: ${IMAGE_PREFIX:-backend-lab}/spring:${IMAGE_TAG:-local}
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: products_db
+      DB_USERNAME: lab_user
+      DB_PASSWORD: ${DB_PASSWORD:?Exécuter scripts/setup.py}
+      API_KEY: ${API_KEY:?Exécuter scripts/setup.py}
+      DB_URL: jdbc:mysql://mysql:3306/products_db
+      LOG_FILE: /var/log/backend/spring.log
+      LAB_INCIDENTS_ENABLED: 'true'
+      OTEL_ENDPOINT: http://tempo:4318/v1/traces
+      TRACING_SAMPLE: '0.1'
+    ports:
+    - 127.0.0.1:8080:8080
+    depends_on:
+      mysql:
+        condition: service_healthy
+      init-logs:
+        condition: service_completed_successfully
+    mem_limit: 512m
+    cpus: 0.5
+    volumes:
+    - spring-logs:/var/log/backend
+  express-api:
+    build: ./express-api
+    image: ${IMAGE_PREFIX:-backend-lab}/express:${IMAGE_TAG:-local}
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: products_db
+      DB_USERNAME: lab_user
+      DB_PASSWORD: ${DB_PASSWORD:?Exécuter scripts/setup.py}
+      API_KEY: ${API_KEY:?Exécuter scripts/setup.py}
+      LOG_FILE: /var/log/backend/express.log
+      LAB_INCIDENTS_ENABLED: 'true'
+      SPRING_URL: http://spring-api:8080
+      OTEL_SERVICE_NAME: express-backend-api
+      OTEL_TRACES_EXPORTER: otlp
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://tempo:4318
+      OTEL_METRICS_EXPORTER: none
+      OTEL_LOGS_EXPORTER: none
+      OTEL_TRACES_SAMPLER: parentbased_traceidratio
+      OTEL_TRACES_SAMPLER_ARG: '0.1'
+      OTEL_NODE_DISABLED_INSTRUMENTATIONS: fs,dns,net
+    ports:
+    - 127.0.0.1:3001:3000
+    depends_on:
+      mysql:
+        condition: service_healthy
+      init-logs:
+        condition: service_completed_successfully
+    mem_limit: 512m
+    cpus: 0.5
+    volumes:
+    - express-logs:/var/log/backend
+  laravel-php:
+    build:
+      context: ./laravel-api
+      target: php
+    image: ${IMAGE_PREFIX:-backend-lab}/laravel-php:${IMAGE_TAG:-local}
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: products_db
+      DB_USERNAME: lab_user
+      DB_PASSWORD: ${DB_PASSWORD:?Exécuter scripts/setup.py}
+      API_KEY: ${API_KEY:?Exécuter scripts/setup.py}
+      APP_KEY: ${APP_KEY:?Exécuter scripts/setup.py}
+      APP_ENV: production
+      APP_DEBUG: 'false'
+      APP_URL: http://localhost:8000
+      CACHE_STORE: file
+      SESSION_DRIVER: file
+      LOG_CHANNEL: stderr
+      OBS_LOG_FILE: /var/log/backend/laravel.log
+      LOG_STDERR_FORMATTER: Monolog\Formatter\JsonFormatter
+    depends_on:
+      mysql:
+        condition: service_healthy
+      init-logs:
+        condition: service_completed_successfully
+    mem_limit: 448m
+    cpus: 0.5
+    volumes:
+    - laravel-logs:/var/log/backend
+  laravel-api:
+    build:
+      context: ./laravel-api
+      target: nginx
+    image: ${IMAGE_PREFIX:-backend-lab}/laravel-nginx:${IMAGE_TAG:-local}
+    ports:
+    - 127.0.0.1:8000:80
+    depends_on:
+      laravel-php:
+        condition: service_started
+    mem_limit: 64m
+    cpus: 0.1
+  init-logs:
+    image: alpine:3.22
+    user: 0:0
+    command:
+    - sh
+    - -c
+    - chown 10001:10001 /logs/spring && chown 1000:1000 /logs/express && chown 82:82
+      /logs/laravel && chmod 755 /logs/* && chown 10001:10001 /data/loki /data/tempo
+    volumes:
+    - spring-logs:/logs/spring
+    - express-logs:/logs/express
+    - laravel-logs:/logs/laravel
+    - loki-data:/data/loki
+    - tempo-data:/data/tempo
+  prometheus:
+    image: prom/prometheus:v3.7.3
+    command:
+    - --config.file=/etc/prometheus/prometheus.yml
+    - --storage.tsdb.retention.time=24h
+    ports:
+    - 127.0.0.1:9090:9090
+    volumes:
+    - ./observability/prometheus:/etc/prometheus:ro
+    - prometheus-data:/prometheus
+    mem_limit: 384m
+  grafana:
+    image: grafana/grafana:12.3.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?Exécuter scripts/setup.py}
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+      GF_ANALYTICS_REPORTING_ENABLED: 'false'
+      GF_ANALYTICS_CHECK_FOR_UPDATES: 'false'
+    ports:
+    - 127.0.0.1:3000:3000
+    volumes:
+    - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+    - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    - grafana-data:/var/lib/grafana
+    mem_limit: 512m
+  loki:
+    image: grafana/loki:3.5.7
+    command:
+    - -config.file=/etc/loki/loki.yml
+    ports:
+    - 127.0.0.1:3100:3100
+    volumes:
+    - ./observability/loki.yml:/etc/loki/loki.yml:ro
+    - loki-data:/loki
+    mem_limit: 384m
+    depends_on:
+      init-logs:
+        condition: service_completed_successfully
+  alloy:
+    image: grafana/alloy:v1.11.3
+    command:
+    - run
+    - --storage.path=/var/lib/alloy
+    - /etc/alloy/config.alloy
+    volumes:
+    - ./observability/alloy:/etc/alloy:ro
+    - spring-logs:/logs/spring:ro
+    - express-logs:/logs/express:ro
+    - laravel-logs:/logs/laravel:ro
+    - alloy-data:/var/lib/alloy
+    depends_on:
+      init-logs:
+        condition: service_completed_successfully
+    mem_limit: 256m
+  tempo:
+    image: grafana/tempo:2.9.0
+    command:
+    - -config.file=/etc/tempo.yml
+    ports:
+    - 127.0.0.1:3200:3200
+    volumes:
+    - ./observability/tempo.yml:/etc/tempo.yml:ro
+    - tempo-data:/tmp/tempo
+    mem_limit: 384m
+    depends_on:
+      init-logs:
+        condition: service_completed_successfully
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    command:
+    - --config.file=/etc/alertmanager/alertmanager.yml
+    volumes:
+    - ./observability/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    ports:
+    - 127.0.0.1:9093:9093
+    mem_limit: 128m
+  notification-sink:
+    image: python:3.12-alpine
+    command:
+    - python
+    - /app/notifications.py
+    volumes:
+    - ./scripts/notifications.py:/app/notifications.py:ro
+    - notifications-data:/data
+    ports:
+    - 127.0.0.1:8085:8085
+    mem_limit: 96m
+volumes:
+  mysql-data: null
+  spring-logs: null
+  express-logs: null
+  laravel-logs: null
+  prometheus-data: null
+  grafana-data: null
+  loki-data: null
+  alloy-data: null
+  tempo-data: null
+  notifications-data: null
