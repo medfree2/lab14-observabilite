@@ -81,10 +81,12 @@ async function login(context){
  return page;
 }
 async function dashboard(page,uid){
- await page.goto('http://127.0.0.1:3000/d/'+uid+'/observabilite?from=now-15m&to=now');
+ await page.goto('http://127.0.0.1:3000/d/'+uid+'/observabilite?from=now-15m&to=now&refresh=off');
  await page.getByText(uid==='backend-journaux'?'Erreurs Spring après incident':'Disponibilité des trois API',{exact:true}).first().waitFor({timeout:60000});
  // Les panneaux interrogent les sources réelles puis rendent leurs graphiques.
- await page.waitForTimeout(5000);
+ if(uid==='backend-observabilite')await page.locator('canvas').first().waitFor({timeout:60000});
+ await page.waitForTimeout(1500);
+ await page.getByText(uid==='backend-journaux'?'Erreurs Spring après incident':'Disponibilité des trois API',{exact:true}).first().waitFor({timeout:60000});
 }
 async function monitor(browser){
  const stage=process.argv[3],trace=process.argv[4];
