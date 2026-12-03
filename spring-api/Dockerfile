@@ -2,9 +2,9 @@
 FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /build
 COPY pom.xml .
-RUN mvn -B dependency:go-offline
+RUN --mount=type=cache,target=/root/.m2 for attempt in 1 2 3; do if mvn -U -B dependency:go-offline; then exit 0; fi; sleep $((attempt * 20)); done; exit 1
 COPY src src
-RUN mvn -B package -DskipTests
+RUN --mount=type=cache,target=/root/.m2 for attempt in 1 2 3; do if mvn -U -B package -DskipTests; then exit 0; fi; sleep $((attempt * 20)); done; exit 1
 FROM eclipse-temurin:21-jre-alpine
 RUN apk add --no-cache curl && addgroup -S app && adduser -S app -u 10001 -G app
 WORKDIR /app
