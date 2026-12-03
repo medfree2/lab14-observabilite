@@ -27,7 +27,9 @@ services:
       retries: 30
     mem_limit: 768m
   spring-api:
-    build: ./spring-api
+    build:
+      context: ./spring-api
+      target: ${SPRING_BUILD_TARGET:-production}
     image: ${IMAGE_PREFIX:-backend-lab}/spring:${IMAGE_TAG:-local}
     environment:
       DB_CONNECTION: mysql

@@ -20,3 +20,5 @@ jobs:
    - uses: actions/upload-artifact@v4
      if: always()
      with: {name: spring-tests, path: spring-api/target/surefire-reports/}
+   - uses: actions/upload-artifact@v4
+     with: {name: spring-application, path: spring-api/target/product-api-1.0.0.jar, if-no-files-found: error}

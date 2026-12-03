@@ -68,6 +68,8 @@ Ce script charge la clé API localement, sans l’afficher, puis vérifie succes
 
 Deux pauses permettent de prendre les captures Windows avant le rétablissement des services. Les résultats JSON réels sont écrits dans `results/observability`. Le script ne prétend pas avoir exécuté une étape simplement parce que sa commande existe.
 
+En CI, le JAR Spring produit par les tests est téléchargé comme artefact du même workflow et copié dans la cible Docker `prebuilt`. Le lancement Windows utilise par défaut la cible `production`, qui compile les sources.
+
 Le workflow `Validation observabilite` exécute les tests Java, Node et PHP, puis construit et démarre le Compose et effectue ces scénarios sans pause. Les journaux et résultats sont conservés en artefacts. Les résultats vérifiés de la livraison seront indiqués dans `docs/VALIDATION.md` après leur récupération.
 
 ## Captures d’exécution sous Windows

@@ -1,6 +1,7 @@
 node_modules
 vendor
-target
+target/*
+!target/product-api-1.0.0.jar
 .env
 .git
 storage/logs/*
