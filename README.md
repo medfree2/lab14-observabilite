@@ -226,3 +226,7 @@ Cette première vue conserve l’état transitoire de démarrage : Spring appara
 La trace distribuée est vérifiée dans le [rapport de validation](docs/VALIDATION.md). Sa réponse JSON est conservée après retrait des métadonnées d’infrastructure du serveur de test.
 
 
+
+## Exercices approfondis : étapes 8, 15 et 19
+
+Le [guide PromQL, LogQL et exercices corrigés](docs/APPROFONDISSEMENT.md) détaille les taux de 5xx, P95/P99, unités, compteurs, absence de collecte, filtres JSON, corrélation Tempo, SLI/SLO, cardinalité, rétention et limites du benchmark. Les requêtes utilisent les métriques et champs du code ; les procédures à reproduire sont distinguées des preuves déjà exécutées.
