@@ -70,11 +70,39 @@ Deux pauses permettent de prendre les captures Windows avant le rétablissement 
 
 En CI, le JAR Spring produit par les tests est téléchargé comme artefact du même workflow et copié dans la cible Docker `prebuilt`. Le lancement Windows utilise par défaut la cible `production`, qui compile les sources.
 
-Le workflow `Validation observabilite` exécute les tests Java, Node et PHP, puis construit et démarre le Compose et effectue ces scénarios sans pause. Les journaux et résultats sont conservés en artefacts. Les résultats vérifiés de la livraison seront indiqués dans `docs/VALIDATION.md` après leur récupération.
+Le workflow `Validation observabilite` exécute les tests Java, Node et PHP, puis construit et démarre le Compose et effectue ces scénarios sans pause. Les journaux et résultats sont conservés en artefacts. Les [résultats vérifiés de la livraison](docs/VALIDATION.md) comprennent les mesures, les incidents, les alertes et le rétablissement.
 
-## Captures d’exécution sous Windows
+## Captures après exécution
 
-Les captures seront prises sur Windows par l’utilisateur après démarrage. Aucune capture d’une page GitHub et aucune image simulée ne sont présentées comme un écran d’exécution. Consulter le [guide des six captures](docs/CAPTURES_WINDOWS.md). Les images seront intégrées directement ici après réception et vérification des fichiers.
+Cinq captures natives de Chromium sur les applications Docker réellement exécutées dans GitHub Actions. Environnement Linux ; ces images ne représentent pas une exécution sous Windows.
+
+[Exécution validée](https://github.com/medfree2/lab14-observabilite/actions/runs/47203680147) · commit `007766a85361ec1435d9cf0742621fd50a856196` · [résultats détaillés](docs/VALIDATION.md) · [provenance et empreintes](docs/preuves-captures/execution.json).
+
+### Prometheus : les trois cibles disponibles
+
+![Prometheus : les trois cibles disponibles](docs/captures/lab14-01.jpg)
+
+### Grafana : premières collectes après démarrage
+
+![Grafana : premières collectes après démarrage](docs/captures/lab14-02.jpg)
+
+Cette première vue conserve l’état transitoire de démarrage : Spring apparaît encore à 0 et sa mémoire n’a pas encore de point affiché. La vue suivante, après charge, montre les trois API à 1 et les mesures JVM disponibles.
+
+### Grafana : mesures après la charge réelle
+
+![Grafana : mesures après la charge réelle](docs/captures/lab14-03.jpg)
+
+### Prometheus : les deux alertes déclenchées
+
+![Prometheus : les deux alertes déclenchées](docs/captures/lab14-04.jpg)
+
+### Grafana et Loki : erreur Spring retrouvée
+
+![Grafana et Loki : erreur Spring retrouvée](docs/captures/lab14-05.jpg)
+
+La trace distribuée est vérifiée dans le [rapport de validation](docs/VALIDATION.md). Sa réponse JSON est conservée après retrait des métadonnées d’infrastructure du serveur de test.
+
+La [procédure Windows](docs/CAPTURES_WINDOWS.md) permet de reproduire manuellement les captures.
 
 ## Commandes utiles
 

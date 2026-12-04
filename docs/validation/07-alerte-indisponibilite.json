@@ -1,0 +1,16 @@
+[
+  {
+    "labels": {
+      "alertname": "BackendIndisponible",
+      "instance": "laravel-api:80",
+      "job": "laravel",
+      "severity": "critical"
+    },
+    "annotations": {
+      "summary": "API indisponible : laravel"
+    },
+    "state": "firing",
+    "activeAt": "2026-12-03T21:17:20.951079114Z",
+    "value": "0e+00"
+  }
+]

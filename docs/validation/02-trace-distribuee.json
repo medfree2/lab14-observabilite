@@ -1,0 +1,656 @@
+{
+  "batches": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "express-backend-api"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "nodejs"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "3.1.2"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "@opentelemetry/instrumentation-express",
+            "version": "0.74.1"
+          },
+          "spans": [
+            {
+              "traceId": "FXeEhOFJQieIGxKmF+UTwg==",
+              "spanId": "IX7pv1FkXuQ=",
+              "parentSpanId": "/PwDCwJUt9Y=",
+              "flags": 257,
+              "name": "middleware - jsonParser",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1796332505234000000",
+              "endTimeUnixNano": "1796332505234055324",
+              "attributes": [
+                {
+                  "key": "express.name",
+                  "value": {
+                    "stringValue": "jsonParser"
+                  }
+                },
+                {
+                  "key": "express.type",
+                  "value": {
+                    "stringValue": "middleware"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "FXeEhOFJQieIGxKmF+UTwg==",
+              "spanId": "V9+3oPqR4YY=",
+              "parentSpanId": "6bInM250Oa0=",
+              "flags": 257,
+              "name": "middleware - <anonymous>",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1796332505235000000",
+              "endTimeUnixNano": "1796332505235017997",
+              "attributes": [
+                {
+                  "key": "express.name",
+                  "value": {
+                    "stringValue": "<anonymous>"
+                  }
+                },
+                {
+                  "key": "express.type",
+                  "value": {
+                    "stringValue": "middleware"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "FXeEhOFJQieIGxKmF+UTwg==",
+              "spanId": "bRZUid+iZLk=",
+              "parentSpanId": "x9MaU+4gPDY=",
+              "flags": 257,
+              "name": "request handler",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1796332505235000000",
+              "endTimeUnixNano": "1796332505249455509",
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/api/lab/chain"
+                  }
+                },
+                {
+                  "key": "express.name",
+                  "value": {
+                    "stringValue": "/api/lab/chain"
+                  }
+                },
+                {
+                  "key": "express.type",
+                  "value": {
+                    "stringValue": "request_handler"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "FXeEhOFJQieIGxKmF+UTwg==",
+              "spanId": "3Kf53jKHchs=",
+              "parentSpanId": "0G4K+uPxy5I=",
+              "flags": 257,
+              "name": "middleware - <anonymous>",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1796332505235000000",
+              "endTimeUnixNano": "1796332505235036986",
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/api/products,/api/lab"
+                  }
+                },
+                {
+                  "key": "express.name",
+                  "value": {
+                    "stringValue": "<anonymous>"
+                  }
+                },
+                {
+                  "key": "express.type",
+                  "value": {
+                    "stringValue": "middleware"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "express-backend-api"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "nodejs"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "3.1.2"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "@opentelemetry/instrumentation-http",
+            "version": "0.302.0"
+          },
+          "spans": [
+            {
+              "traceId": "FXeEhOFJQieIGxKmF+UTwg==",
+              "spanId": "bMDpSBWak2w=",
+              "parentSpanId": "ASNFZ4mrze8=",
+              "flags": 769,
+              "name": "GET /api/lab/chain",
+              "kind": "SPAN_KIND_SERVER",
+              "startTimeUnixNano": "1796332505234000000",
+              "endTimeUnixNano": "1796332505249099496",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                },
+                {
+                  "key": "url.scheme",
+                  "value": {
+                    "stringValue": "http"
+                  }
+                },
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "127.0.0.1"
+                  }
+                },
+                {
+                  "key": "network.peer.address",
+                  "value": {
+                    "stringValue": "172.18.0.1"
+                  }
+                },
+                {
+                  "key": "network.peer.port",
+                  "value": {
+                    "intValue": "59178"
+                  }
+                },
+                {
+                  "key": "network.protocol.version",
+                  "value": {
+                    "stringValue": "1.1"
+                  }
+                },
+                {
+                  "key": "user_agent.original",
+                  "value": {
+                    "stringValue": "Python-urllib/3.14"
+                  }
+                },
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/api/lab/chain"
+                  }
+                },
+                {
+                  "key": "client.address",
+                  "value": {
+                    "stringValue": "172.18.0.1"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "3001"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/api/lab/chain"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "FXeEhOFJQieIGxKmF+UTwg==",
+              "spanId": "qinpL8lGCvU=",
+              "parentSpanId": "JDJZLRn448Q=",
+              "flags": 257,
+              "name": "GET",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1796332505235000000",
+              "endTimeUnixNano": "1796332505247664339",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                },
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "spring-api"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "8080"
+                  }
+                },
+                {
+                  "key": "url.full",
+                  "value": {
+                    "stringValue": "http://spring-api:8080/api/health"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "network.peer.address",
+                  "value": {
+                    "stringValue": "172.18.0.12"
+                  }
+                },
+                {
+                  "key": "network.peer.port",
+                  "value": {
+                    "intValue": "8080"
+                  }
+                },
+                {
+                  "key": "network.protocol.version",
+                  "value": {
+                    "stringValue": "1.1"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "express-backend-api"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "nodejs"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "3.1.2"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "@opentelemetry/instrumentation-router",
+            "version": "0.70.1"
+          },
+          "spans": [
+            {
+              "traceId": "FXeEhOFJQieIGxKmF+UTwg==",
+              "spanId": "/PwDCwJUt9Y=",
+              "parentSpanId": "bMDpSBWak2w=",
+              "flags": 257,
+              "name": "middleware - patched",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1796332505234000000",
+              "endTimeUnixNano": "1796332505234119763",
+              "attributes": [
+                {
+                  "key": "router.name",
+                  "value": {
+                    "stringValue": "patched"
+                  }
+                },
+                {
+                  "key": "router.version",
+                  "value": {
+                    "stringValue": "2.3.0"
+                  }
+                },
+                {
+                  "key": "router.type",
+                  "value": {
+                    "stringValue": "middleware"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "FXeEhOFJQieIGxKmF+UTwg==",
+              "spanId": "JDJZLRn448Q=",
+              "parentSpanId": "bRZUid+iZLk=",
+              "flags": 257,
+              "name": "request handler - /api/lab/chain",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1796332505235000000",
+              "endTimeUnixNano": "1796332505249433264",
+              "attributes": [
+                {
+                  "key": "router.name",
+                  "value": {
+                    "stringValue": "<anonymous>"
+                  }
+                },
+                {
+                  "key": "router.version",
+                  "value": {
+                    "stringValue": "2.3.0"
+                  }
+                },
+                {
+                  "key": "router.type",
+                  "value": {
+                    "stringValue": "request_handler"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/api/lab/chain"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "FXeEhOFJQieIGxKmF+UTwg==",
+              "spanId": "x9MaU+4gPDY=",
+              "parentSpanId": "bMDpSBWak2w=",
+              "flags": 257,
+              "name": "middleware - patched",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1796332505235000000",
+              "endTimeUnixNano": "1796332505249474300",
+              "attributes": [
+                {
+                  "key": "router.name",
+                  "value": {
+                    "stringValue": "patched"
+                  }
+                },
+                {
+                  "key": "router.version",
+                  "value": {
+                    "stringValue": "2.3.0"
+                  }
+                },
+                {
+                  "key": "router.type",
+                  "value": {
+                    "stringValue": "middleware"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/api/lab/chain"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "FXeEhOFJQieIGxKmF+UTwg==",
+              "spanId": "0G4K+uPxy5I=",
+              "parentSpanId": "bMDpSBWak2w=",
+              "flags": 257,
+              "name": "middleware - patched",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1796332505235000000",
+              "endTimeUnixNano": "1796332505235060924",
+              "attributes": [
+                {
+                  "key": "router.name",
+                  "value": {
+                    "stringValue": "patched"
+                  }
+                },
+                {
+                  "key": "router.version",
+                  "value": {
+                    "stringValue": "2.3.0"
+                  }
+                },
+                {
+                  "key": "router.type",
+                  "value": {
+                    "stringValue": "middleware"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/api/lab"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "FXeEhOFJQieIGxKmF+UTwg==",
+              "spanId": "6bInM250Oa0=",
+              "parentSpanId": "bMDpSBWak2w=",
+              "flags": 257,
+              "name": "middleware - patched",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1796332505235000000",
+              "endTimeUnixNano": "1796332505235042157",
+              "attributes": [
+                {
+                  "key": "router.name",
+                  "value": {
+                    "stringValue": "patched"
+                  }
+                },
+                {
+                  "key": "router.version",
+                  "value": {
+                    "stringValue": "2.3.0"
+                  }
+                },
+                {
+                  "key": "router.type",
+                  "value": {
+                    "stringValue": "middleware"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "spring-backend-api"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "java"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "1.49.0"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "org.springframework.boot",
+            "version": "3.5.16"
+          },
+          "spans": [
+            {
+              "traceId": "FXeEhOFJQieIGxKmF+UTwg==",
+              "spanId": "LT6Ay/pJB/M=",
+              "parentSpanId": "qinpL8lGCvU=",
+              "flags": 769,
+              "name": "http get /api/health",
+              "kind": "SPAN_KIND_SERVER",
+              "startTimeUnixNano": "1796332505241081581",
+              "endTimeUnixNano": "1796332505247829913",
+              "attributes": [
+                {
+                  "key": "exception",
+                  "value": {
+                    "stringValue": "none"
+                  }
+                },
+                {
+                  "key": "http.url",
+                  "value": {
+                    "stringValue": "/api/health"
+                  }
+                },
+                {
+                  "key": "method",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                },
+                {
+                  "key": "outcome",
+                  "value": {
+                    "stringValue": "SUCCESS"
+                  }
+                },
+                {
+                  "key": "status",
+                  "value": {
+                    "stringValue": "200"
+                  }
+                },
+                {
+                  "key": "uri",
+                  "value": {
+                    "stringValue": "/api/health"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

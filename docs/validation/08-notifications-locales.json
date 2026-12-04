@@ -1,0 +1,114 @@
+[
+  {
+    "receiver": "simulation-locale",
+    "status": "firing",
+    "alerts": [
+      {
+        "status": "firing",
+        "labels": {
+          "alertname": "BackendIndisponible",
+          "instance": "spring-api:8080",
+          "job": "spring",
+          "severity": "critical"
+        },
+        "annotations": {
+          "summary": "API indisponible : spring"
+        },
+        "startsAt": "2026-12-03T21:14:45.951Z",
+        "endsAt": "0001-01-01T00:00:00Z",
+        "generatorURL": "http://40a7d70abc15:9090/graph?g0.expr=up%7Bjob%3D~%22spring%7Cexpress%7Claravel%22%7D+%3D%3D+0&g0.tab=1",
+        "fingerprint": "8fade78bc902f0c9"
+      }
+    ],
+    "groupLabels": {
+      "alertname": "BackendIndisponible"
+    },
+    "commonLabels": {
+      "alertname": "BackendIndisponible",
+      "instance": "spring-api:8080",
+      "job": "spring",
+      "severity": "critical"
+    },
+    "commonAnnotations": {
+      "summary": "API indisponible : spring"
+    },
+    "externalURL": "http://bbd6675d9967:9093",
+    "version": "4",
+    "groupKey": "{}:{alertname=\"BackendIndisponible\"}",
+    "truncatedAlerts": 0
+  },
+  {
+    "receiver": "simulation-locale",
+    "status": "resolved",
+    "alerts": [
+      {
+        "status": "resolved",
+        "labels": {
+          "alertname": "BackendIndisponible",
+          "instance": "spring-api:8080",
+          "job": "spring",
+          "severity": "critical"
+        },
+        "annotations": {
+          "summary": "API indisponible : spring"
+        },
+        "startsAt": "2026-12-03T21:14:45.951Z",
+        "endsAt": "2026-12-03T21:15:05.951Z",
+        "generatorURL": "http://40a7d70abc15:9090/graph?g0.expr=up%7Bjob%3D~%22spring%7Cexpress%7Claravel%22%7D+%3D%3D+0&g0.tab=1",
+        "fingerprint": "8fade78bc902f0c9"
+      }
+    ],
+    "groupLabels": {
+      "alertname": "BackendIndisponible"
+    },
+    "commonLabels": {
+      "alertname": "BackendIndisponible",
+      "instance": "spring-api:8080",
+      "job": "spring",
+      "severity": "critical"
+    },
+    "commonAnnotations": {
+      "summary": "API indisponible : spring"
+    },
+    "externalURL": "http://bbd6675d9967:9093",
+    "version": "4",
+    "groupKey": "{}:{alertname=\"BackendIndisponible\"}",
+    "truncatedAlerts": 0
+  },
+  {
+    "receiver": "simulation-locale",
+    "status": "firing",
+    "alerts": [
+      {
+        "status": "firing",
+        "labels": {
+          "alertname": "ErreursHTTP5xx",
+          "application": "spring",
+          "severity": "critical"
+        },
+        "annotations": {
+          "summary": "Plus de 5 % de réponses HTTP 5xx sur la fenêtre de 5 minutes"
+        },
+        "startsAt": "2026-12-03T21:17:05.951Z",
+        "endsAt": "0001-01-01T00:00:00Z",
+        "generatorURL": "http://40a7d70abc15:9090/graph?g0.expr=sum+by+%28application%29+%28rate%28http_server_requests_seconds_count%7Bstatus%3D~%225..%22%7D%5B5m%5D%29+or+rate%28http_requests_total%7Bstatus%3D~%225..%22%7D%5B5m%5D%29%29+%2F+clamp_min%28sum+by+%28application%29+%28rate%28http_server_requests_seconds_count%5B5m%5D%29+or+rate%28http_requests_total%5B5m%5D%29%29%2C+0.001%29+%3E+0.05&g0.tab=1",
+        "fingerprint": "df1ab87b8c2f2ef4"
+      }
+    ],
+    "groupLabels": {
+      "alertname": "ErreursHTTP5xx"
+    },
+    "commonLabels": {
+      "alertname": "ErreursHTTP5xx",
+      "application": "spring",
+      "severity": "critical"
+    },
+    "commonAnnotations": {
+      "summary": "Plus de 5 % de réponses HTTP 5xx sur la fenêtre de 5 minutes"
+    },
+    "externalURL": "http://bbd6675d9967:9093",
+    "version": "4",
+    "groupKey": "{}:{alertname=\"ErreursHTTP5xx\"}",
+    "truncatedAlerts": 0
+  }
+]

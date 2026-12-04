@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "trace_id": "15778484e1494227881b12a617e513c2",
+  "load_requests": 6000,
+  "scenarios": [
+    "3 cibles UP",
+    "charge 100 req/s",
+    "trace Node vers Spring",
+    "500 Spring",
+    "logs des 3 API dans Loki",
+    "2 alertes firing",
+    "notifications locales",
+    "Laravel rétabli"
+  ]
+}

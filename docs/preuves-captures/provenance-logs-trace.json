@@ -1,0 +1,10 @@
+[
+  {
+    "file": "lab14-05.jpg",
+    "url": "http://127.0.0.1:3000/d/backend-journaux/journaux-applicatifs-e28094-incidents-reels?from=now-15m&to=now&refresh=5s&orgId=1&timezone=browser",
+    "captured_at": "2026-12-03T21:17:14.026Z",
+    "browser": "Chromium",
+    "environment": "Docker et GitHub Actions",
+    "commit": "007766a85361ec1435d9cf0742621fd50a856196"
+  }
+]

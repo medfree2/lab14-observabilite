@@ -1,0 +1,35 @@
+[
+  {
+    "metric": {
+      "__name__": "up",
+      "instance": "express-api:3000",
+      "job": "express"
+    },
+    "value": [
+      1796332666.393,
+      "1"
+    ]
+  },
+  {
+    "metric": {
+      "__name__": "up",
+      "instance": "laravel-api:80",
+      "job": "laravel"
+    },
+    "value": [
+      1796332666.393,
+      "1"
+    ]
+  },
+  {
+    "metric": {
+      "__name__": "up",
+      "instance": "spring-api:8080",
+      "job": "spring"
+    },
+    "value": [
+      1796332666.393,
+      "1"
+    ]
+  }
+]

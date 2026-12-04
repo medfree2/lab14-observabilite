@@ -1,0 +1,10 @@
+[
+  {
+    "file": "lab14-03.jpg",
+    "url": "http://127.0.0.1:3000/d/backend-observabilite/backend-e28094-metriques-logs-et-alertes?from=now-15m&to=now&refresh=5s&orgId=1&timezone=browser",
+    "captured_at": "2026-12-03T21:16:28.701Z",
+    "browser": "Chromium",
+    "environment": "Docker et GitHub Actions",
+    "commit": "007766a85361ec1435d9cf0742621fd50a856196"
+  }
+]

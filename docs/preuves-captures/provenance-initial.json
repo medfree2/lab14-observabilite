@@ -1,0 +1,18 @@
+[
+  {
+    "file": "lab14-01.jpg",
+    "url": "http://127.0.0.1:9090/targets",
+    "captured_at": "2026-12-03T21:15:12.477Z",
+    "browser": "Chromium",
+    "environment": "Docker et GitHub Actions",
+    "commit": "007766a85361ec1435d9cf0742621fd50a856196"
+  },
+  {
+    "file": "lab14-02.jpg",
+    "url": "http://127.0.0.1:3000/d/backend-observabilite/backend-e28094-metriques-logs-et-alertes?from=now-15m&to=now&refresh=5s&orgId=1&timezone=browser",
+    "captured_at": "2026-12-03T21:15:16.481Z",
+    "browser": "Chromium",
+    "environment": "Docker et GitHub Actions",
+    "commit": "007766a85361ec1435d9cf0742621fd50a856196"
+  }
+]

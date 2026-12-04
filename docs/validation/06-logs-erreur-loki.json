@@ -1,0 +1,440 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "streams",
+    "result": [
+      {
+        "stream": {
+          "_timestamp": "2026-12-03T21:17:08.84993278Z",
+          "_version": "1",
+          "application": "spring",
+          "application_extracted": "spring",
+          "detected_level": "info",
+          "duration_ms": "0.829212",
+          "filename": "/logs/spring/spring.log",
+          "level": "INFO",
+          "level_value": "20000",
+          "logger_name": "com.example.product.RequestLogFilter",
+          "message": "requete_http",
+          "method": "GET",
+          "route": "/api/lab/error",
+          "service_name": "spring",
+          "spanId": "dd0ef5cd15e137c4",
+          "status": "500",
+          "thread_name": "http-nio-8080-exec-1",
+          "traceId": "685743f78220634bcb99d73eba484558"
+        },
+        "values": [
+          [
+            "1796332628952216039",
+            "{\"@timestamp\":\"2026-12-03T21:17:08.84993278Z\",\"@version\":\"1\",\"message\":\"requete_http\",\"logger_name\":\"com.example.product.RequestLogFilter\",\"thread_name\":\"http-nio-8080-exec-1\",\"level\":\"INFO\",\"level_value\":20000,\"traceId\":\"685743f78220634bcb99d73eba484558\",\"spanId\":\"dd0ef5cd15e137c4\",\"application\":\"spring\",\"method\":\"GET\",\"route\":\"/api/lab/error\",\"status\":500,\"duration_ms\":0.829212}"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "_timestamp": "2026-12-03T21:17:08.343487115Z",
+          "_version": "1",
+          "application": "spring",
+          "application_extracted": "spring",
+          "detected_level": "info",
+          "duration_ms": "0.517437",
+          "filename": "/logs/spring/spring.log",
+          "level": "INFO",
+          "level_value": "20000",
+          "logger_name": "com.example.product.RequestLogFilter",
+          "message": "requete_http",
+          "method": "GET",
+          "route": "/api/lab/error",
+          "service_name": "spring",
+          "spanId": "9eb5f2a632956ede",
+          "status": "500",
+          "thread_name": "http-nio-8080-exec-10",
+          "traceId": "12094381c23638593db8b1f22d804d36"
+        },
+        "values": [
+          [
+            "1796332628450274073",
+            "{\"@timestamp\":\"2026-12-03T21:17:08.343487115Z\",\"@version\":\"1\",\"message\":\"requete_http\",\"logger_name\":\"com.example.product.RequestLogFilter\",\"thread_name\":\"http-nio-8080-exec-10\",\"level\":\"INFO\",\"level_value\":20000,\"traceId\":\"12094381c23638593db8b1f22d804d36\",\"spanId\":\"9eb5f2a632956ede\",\"application\":\"spring\",\"method\":\"GET\",\"route\":\"/api/lab/error\",\"status\":500,\"duration_ms\":0.517437}"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "_timestamp": "2026-12-03T21:17:07.834420026Z",
+          "_version": "1",
+          "application": "spring",
+          "application_extracted": "spring",
+          "detected_level": "info",
+          "duration_ms": "0.62392",
+          "filename": "/logs/spring/spring.log",
+          "level": "INFO",
+          "level_value": "20000",
+          "logger_name": "com.example.product.RequestLogFilter",
+          "message": "requete_http",
+          "method": "GET",
+          "route": "/api/lab/error",
+          "service_name": "spring",
+          "spanId": "f8f4aa7769475638",
+          "status": "500",
+          "thread_name": "http-nio-8080-exec-9",
+          "traceId": "e0c35e281e9ed6c546f46e5ff50e4531"
+        },
+        "values": [
+          [
+            "1796332627948988481",
+            "{\"@timestamp\":\"2026-12-03T21:17:07.834420026Z\",\"@version\":\"1\",\"message\":\"requete_http\",\"logger_name\":\"com.example.product.RequestLogFilter\",\"thread_name\":\"http-nio-8080-exec-9\",\"level\":\"INFO\",\"level_value\":20000,\"traceId\":\"e0c35e281e9ed6c546f46e5ff50e4531\",\"spanId\":\"f8f4aa7769475638\",\"application\":\"spring\",\"method\":\"GET\",\"route\":\"/api/lab/error\",\"status\":500,\"duration_ms\":0.62392}"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "_timestamp": "2026-12-03T21:17:07.328026731Z",
+          "_version": "1",
+          "application": "spring",
+          "application_extracted": "spring",
+          "detected_level": "info",
+          "duration_ms": "0.669417",
+          "filename": "/logs/spring/spring.log",
+          "level": "INFO",
+          "level_value": "20000",
+          "logger_name": "com.example.product.RequestLogFilter",
+          "message": "requete_http",
+          "method": "GET",
+          "route": "/api/lab/error",
+          "service_name": "spring",
+          "spanId": "86d4192e66e71fa9",
+          "status": "500",
+          "thread_name": "http-nio-8080-exec-8",
+          "traceId": "1fb7d19014fffcf6879c8009d37084f1"
+        },
+        "values": [
+          [
+            "1796332627447379875",
+            "{\"@timestamp\":\"2026-12-03T21:17:07.328026731Z\",\"@version\":\"1\",\"message\":\"requete_http\",\"logger_name\":\"com.example.product.RequestLogFilter\",\"thread_name\":\"http-nio-8080-exec-8\",\"level\":\"INFO\",\"level_value\":20000,\"traceId\":\"1fb7d19014fffcf6879c8009d37084f1\",\"spanId\":\"86d4192e66e71fa9\",\"application\":\"spring\",\"method\":\"GET\",\"route\":\"/api/lab/error\",\"status\":500,\"duration_ms\":0.669417}"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "_timestamp": "2026-12-03T21:17:06.821859254Z",
+          "_version": "1",
+          "application": "spring",
+          "application_extracted": "spring",
+          "detected_level": "info",
+          "duration_ms": "0.680058",
+          "filename": "/logs/spring/spring.log",
+          "level": "INFO",
+          "level_value": "20000",
+          "logger_name": "com.example.product.RequestLogFilter",
+          "message": "requete_http",
+          "method": "GET",
+          "route": "/api/lab/error",
+          "service_name": "spring",
+          "spanId": "626a3e85762a986c",
+          "status": "500",
+          "thread_name": "http-nio-8080-exec-7",
+          "traceId": "ad99852e7cd510b5dc8ff86c34617092"
+        },
+        "values": [
+          [
+            "1796332626945730942",
+            "{\"@timestamp\":\"2026-12-03T21:17:06.821859254Z\",\"@version\":\"1\",\"message\":\"requete_http\",\"logger_name\":\"com.example.product.RequestLogFilter\",\"thread_name\":\"http-nio-8080-exec-7\",\"level\":\"INFO\",\"level_value\":20000,\"traceId\":\"ad99852e7cd510b5dc8ff86c34617092\",\"spanId\":\"626a3e85762a986c\",\"application\":\"spring\",\"method\":\"GET\",\"route\":\"/api/lab/error\",\"status\":500,\"duration_ms\":0.680058}"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "_timestamp": "2026-12-03T21:17:06.315176014Z",
+          "_version": "1",
+          "application": "spring",
+          "application_extracted": "spring",
+          "detected_level": "info",
+          "duration_ms": "0.701391",
+          "filename": "/logs/spring/spring.log",
+          "level": "INFO",
+          "level_value": "20000",
+          "logger_name": "com.example.product.RequestLogFilter",
+          "message": "requete_http",
+          "method": "GET",
+          "route": "/api/lab/error",
+          "service_name": "spring",
+          "spanId": "e04bde3f8efd9696",
+          "status": "500",
+          "thread_name": "http-nio-8080-exec-6",
+          "traceId": "aad644382e3eef5e5b69e22cc5c5a6ab"
+        },
+        "values": [
+          [
+            "1796332626444331411",
+            "{\"@timestamp\":\"2026-12-03T21:17:06.315176014Z\",\"@version\":\"1\",\"message\":\"requete_http\",\"logger_name\":\"com.example.product.RequestLogFilter\",\"thread_name\":\"http-nio-8080-exec-6\",\"level\":\"INFO\",\"level_value\":20000,\"traceId\":\"aad644382e3eef5e5b69e22cc5c5a6ab\",\"spanId\":\"e04bde3f8efd9696\",\"application\":\"spring\",\"method\":\"GET\",\"route\":\"/api/lab/error\",\"status\":500,\"duration_ms\":0.701391}"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "_timestamp": "2026-12-03T21:17:05.808951669Z",
+          "_version": "1",
+          "application": "spring",
+          "application_extracted": "spring",
+          "detected_level": "info",
+          "duration_ms": "0.716741",
+          "filename": "/logs/spring/spring.log",
+          "level": "INFO",
+          "level_value": "20000",
+          "logger_name": "com.example.product.RequestLogFilter",
+          "message": "requete_http",
+          "method": "GET",
+          "route": "/api/lab/error",
+          "service_name": "spring",
+          "spanId": "ba1c32d4e3dbfb46",
+          "status": "500",
+          "thread_name": "http-nio-8080-exec-5",
+          "traceId": "6a795d7c8bda82c8290057c7c9268c50"
+        },
+        "values": [
+          [
+            "1796332625942810762",
+            "{\"@timestamp\":\"2026-12-03T21:17:05.808951669Z\",\"@version\":\"1\",\"message\":\"requete_http\",\"logger_name\":\"com.example.product.RequestLogFilter\",\"thread_name\":\"http-nio-8080-exec-5\",\"level\":\"INFO\",\"level_value\":20000,\"traceId\":\"6a795d7c8bda82c8290057c7c9268c50\",\"spanId\":\"ba1c32d4e3dbfb46\",\"application\":\"spring\",\"method\":\"GET\",\"route\":\"/api/lab/error\",\"status\":500,\"duration_ms\":0.716741}"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "_timestamp": "2026-12-03T21:17:05.302508141Z",
+          "_version": "1",
+          "application": "spring",
+          "application_extracted": "spring",
+          "detected_level": "info",
+          "duration_ms": "0.680802",
+          "filename": "/logs/spring/spring.log",
+          "level": "INFO",
+          "level_value": "20000",
+          "logger_name": "com.example.product.RequestLogFilter",
+          "message": "requete_http",
+          "method": "GET",
+          "route": "/api/lab/error",
+          "service_name": "spring",
+          "spanId": "4a8e41f530d63755",
+          "status": "500",
+          "thread_name": "http-nio-8080-exec-4",
+          "traceId": "d86c5eb7dee080dc6a761a38f97ae3fb"
+        },
+        "values": [
+          [
+            "1796332625441749932",
+            "{\"@timestamp\":\"2026-12-03T21:17:05.302508141Z\",\"@version\":\"1\",\"message\":\"requete_http\",\"logger_name\":\"com.example.product.RequestLogFilter\",\"thread_name\":\"http-nio-8080-exec-4\",\"level\":\"INFO\",\"level_value\":20000,\"traceId\":\"d86c5eb7dee080dc6a761a38f97ae3fb\",\"spanId\":\"4a8e41f530d63755\",\"application\":\"spring\",\"method\":\"GET\",\"route\":\"/api/lab/error\",\"status\":500,\"duration_ms\":0.680802}"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "_timestamp": "2026-12-03T21:17:04.796642249Z",
+          "_version": "1",
+          "application": "spring",
+          "application_extracted": "spring",
+          "detected_level": "info",
+          "duration_ms": "0.690296",
+          "filename": "/logs/spring/spring.log",
+          "level": "INFO",
+          "level_value": "20000",
+          "logger_name": "com.example.product.RequestLogFilter",
+          "message": "requete_http",
+          "method": "GET",
+          "route": "/api/lab/error",
+          "service_name": "spring",
+          "spanId": "6a5725a266aa2c69",
+          "status": "500",
+          "thread_name": "http-nio-8080-exec-2",
+          "traceId": "5027acb9953a1d34b157ee5ed043879a"
+        },
+        "values": [
+          [
+            "1796332624940491769",
+            "{\"@timestamp\":\"2026-12-03T21:17:04.796642249Z\",\"@version\":\"1\",\"message\":\"requete_http\",\"logger_name\":\"com.example.product.RequestLogFilter\",\"thread_name\":\"http-nio-8080-exec-2\",\"level\":\"INFO\",\"level_value\":20000,\"traceId\":\"5027acb9953a1d34b157ee5ed043879a\",\"spanId\":\"6a5725a266aa2c69\",\"application\":\"spring\",\"method\":\"GET\",\"route\":\"/api/lab/error\",\"status\":500,\"duration_ms\":0.690296}"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "_timestamp": "2026-12-03T21:17:04.289604945Z",
+          "_version": "1",
+          "application": "spring",
+          "application_extracted": "spring",
+          "detected_level": "info",
+          "duration_ms": "0.656488",
+          "filename": "/logs/spring/spring.log",
+          "level": "INFO",
+          "level_value": "20000",
+          "logger_name": "com.example.product.RequestLogFilter",
+          "message": "requete_http",
+          "method": "GET",
+          "route": "/api/lab/error",
+          "service_name": "spring",
+          "spanId": "bc92278a99225e28",
+          "status": "500",
+          "thread_name": "http-nio-8080-exec-3",
+          "traceId": "ca2bcc839be47335807764d705f1eca6"
+        },
+        "values": [
+          [
+            "1796332624438792729",
+            "{\"@timestamp\":\"2026-12-03T21:17:04.289604945Z\",\"@version\":\"1\",\"message\":\"requete_http\",\"logger_name\":\"com.example.product.RequestLogFilter\",\"thread_name\":\"http-nio-8080-exec-3\",\"level\":\"INFO\",\"level_value\":20000,\"traceId\":\"ca2bcc839be47335807764d705f1eca6\",\"spanId\":\"bc92278a99225e28\",\"application\":\"spring\",\"method\":\"GET\",\"route\":\"/api/lab/error\",\"status\":500,\"duration_ms\":0.656488}"
+          ]
+        ]
+      }
+    ],
+    "stats": {
+      "summary": {
+        "bytesProcessedPerSecond": 28833982,
+        "linesProcessedPerSecond": 8883,
+        "totalBytesProcessed": 305093,
+        "totalLinesProcessed": 94,
+        "execTime": 0.010581,
+        "queueTime": 0.000265,
+        "subqueries": 0,
+        "totalEntriesReturned": 10,
+        "splits": 1,
+        "shards": 1,
+        "totalPostFilterLines": 44,
+        "totalStructuredMetadataBytesProcessed": 2600
+      },
+      "querier": {
+        "store": {
+          "totalChunksRef": 0,
+          "totalChunksDownloaded": 0,
+          "chunksDownloadTime": 0,
+          "queryReferencedStructuredMetadata": false,
+          "chunk": {
+            "headChunkBytes": 0,
+            "headChunkLines": 0,
+            "decompressedBytes": 0,
+            "decompressedLines": 0,
+            "compressedBytes": 0,
+            "totalDuplicates": 0,
+            "postFilterLines": 0,
+            "headChunkStructuredMetadataBytes": 0,
+            "decompressedStructuredMetadataBytes": 0
+          },
+          "chunkRefsFetchTime": 0,
+          "congestionControlLatency": 0,
+          "pipelineWrapperFilteredLines": 0
+        }
+      },
+      "ingester": {
+        "totalReached": 1,
+        "totalChunksMatched": 1,
+        "totalBatches": 1,
+        "totalLinesSent": 10,
+        "store": {
+          "totalChunksRef": 0,
+          "totalChunksDownloaded": 0,
+          "chunksDownloadTime": 0,
+          "queryReferencedStructuredMetadata": false,
+          "chunk": {
+            "headChunkBytes": 34000,
+            "headChunkLines": 10,
+            "decompressedBytes": 271093,
+            "decompressedLines": 84,
+            "compressedBytes": 18671,
+            "totalDuplicates": 0,
+            "postFilterLines": 44,
+            "headChunkStructuredMetadataBytes": 80,
+            "decompressedStructuredMetadataBytes": 2520
+          },
+          "chunkRefsFetchTime": 308190,
+          "congestionControlLatency": 0,
+          "pipelineWrapperFilteredLines": 0
+        }
+      },
+      "cache": {
+        "chunk": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "index": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "result": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "statsResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "volumeResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "seriesResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "labelResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "instantMetricResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        }
+      },
+      "index": {
+        "totalChunks": 0,
+        "postFilterChunks": 0,
+        "shardsDuration": 0,
+        "usedBloomFilters": false
+      }
+    }
+  }
+}

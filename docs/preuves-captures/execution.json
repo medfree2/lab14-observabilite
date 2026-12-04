@@ -1,0 +1,29 @@
+{
+  "laboratoire": 14,
+  "execution": "https://github.com/medfree2/lab14-observabilite/actions/runs/47203680147",
+  "commit": "007766a85361ec1435d9cf0742621fd50a856196",
+  "environnement": "Docker, Linux GitHub Actions, Chromium",
+  "captures": [
+    {
+      "fichier": "lab14-01.jpg",
+      "sha256": "6570d54d5c47e7782fe351fb98e7ac61b2676d7c5c8b53549745d0a20169d5de"
+    },
+    {
+      "fichier": "lab14-02.jpg",
+      "sha256": "5966333ce2789fafe951e67536a4a3250b53c8e58dea3df608669446ae34b7e9"
+    },
+    {
+      "fichier": "lab14-03.jpg",
+      "sha256": "3b942354310c4c78915d466daa10a6dafae356b251f9060e11fa632744a2d2e3"
+    },
+    {
+      "fichier": "lab14-04.jpg",
+      "sha256": "d3e7b76e3157b6ad3ad8f3b741420ac6fdfdf1381d4f07d5cda334b839f698b3"
+    },
+    {
+      "fichier": "lab14-05.jpg",
+      "sha256": "b6d653b9e293c908d79f29360a51d9960dafa7c047ab9487f6fa6a25e3e52960"
+    }
+  ],
+  "note": "La capture de la réponse Tempo n’est pas publiée car elle expose des métadonnées d’infrastructure. Ces attributs sont aussi retirés de la preuve JSON de la trace."
+}

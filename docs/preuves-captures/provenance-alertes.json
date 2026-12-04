@@ -1,0 +1,10 @@
+[
+  {
+    "file": "lab14-04.jpg",
+    "url": "http://127.0.0.1:9090/alerts",
+    "captured_at": "2026-12-03T21:17:39.502Z",
+    "browser": "Chromium",
+    "environment": "Docker et GitHub Actions",
+    "commit": "007766a85361ec1435d9cf0742621fd50a856196"
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "status": "success",
+  "data": {
+    "activeTargets": [
+      {
+        "discoveredLabels": {
+          "__address__": "express-api:3000",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "job": "express"
+        },
+        "labels": {
+          "instance": "express-api:3000",
+          "job": "express"
+        },
+        "scrapePool": "express",
+        "scrapeUrl": "http://express-api:3000/metrics",
+        "globalUrl": "http://express-api:3000/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-03T21:15:02.352049041Z",
+        "lastScrapeDuration": 0.004277463,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "laravel-api:80",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "job": "laravel"
+        },
+        "labels": {
+          "instance": "laravel-api:80",
+          "job": "laravel"
+        },
+        "scrapePool": "laravel",
+        "scrapeUrl": "http://laravel-api:80/metrics",
+        "globalUrl": "http://laravel-api:80/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-03T21:15:03.846128854Z",
+        "lastScrapeDuration": 0.008028436,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "spring-api:8080",
+          "__metrics_path__": "/actuator/prometheus",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "job": "spring"
+        },
+        "labels": {
+          "instance": "spring-api:8080",
+          "job": "spring"
+        },
+        "scrapePool": "spring",
+        "scrapeUrl": "http://spring-api:8080/actuator/prometheus",
+        "globalUrl": "http://spring-api:8080/actuator/prometheus",
+        "lastError": "",
+        "lastScrape": "2026-12-03T21:15:04.09312063Z",
+        "lastScrapeDuration": 0.338180223,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      }
+    ],
+    "droppedTargets": [],
+    "droppedTargetCounts": {
+      "express": 0,
+      "laravel": 0,
+      "spring": 0
+    }
+  }
+}
