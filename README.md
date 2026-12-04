@@ -1,80 +1,199 @@
-# Lab 14 — Monitoring et observabilité des API backend
+# LAB 14 — Monitoring, observabilité et centralisation des logs
 
-## Rapport et vérification du contrat
+Ce laboratoire supervise trois API **Spring Boot, Express.js et Laravel** avec Prometheus, Grafana, Loki/Alloy et Tempo. Il vérifie réellement la disponibilité, les métriques, les journaux, une trace distribuée, deux alertes et le rétablissement d’un service.
 
-Le [rapport complet de ce laboratoire](RAPPORT.md) explique les choix, les preuves d’exécution et les limites. La [suite HTTP complémentaire](verification/contrat_http.py) vérifie **54 contrôles** sur les trois API démarrées avec MySQL : accès refusés, validation, prix zéro, précision, relecture, PATCH, PUT et suppression. Les rapports JSON/XML sont conservés dans les artefacts de validation, sous `results/contracts/`. **Résultat exécuté : 54 contrôles réussis, aucun échec.** [Rapport JSON](docs/verification-http/resultats.json) · [Rapport XML](docs/verification-http/contrat-http.xml) · [Provenance](docs/verification-http/EXECUTION.md).
+## 1. Installation, configuration et lancement
 
-Ce projet reprend les trois API produit du Lab 13 et ajoute une supervision réelle : métriques Prometheus, dashboards Grafana, logs JSON centralisés dans Loki par Alloy, traces OpenTelemetry dans Tempo et alertes transmises à un récepteur local de démonstration.
-
-## Démarrage sous Windows
-
-Prérequis : Git, Python 3 et Docker Desktop avec Docker Compose. La virtualisation matérielle doit être active. Arrêter les autres labs utilisant les ports 8080, 8000 ou 3000 avant ce lancement.
+Prérequis : Git, Python 3 et Docker Desktop avec Compose, virtualisation active. Libérer les ports 3000, 3001, 8000, 8080, 9090, 9093, 3100 et 3200 avant le lancement.
 
 ```powershell
 git clone https://github.com/medfree2/lab14-observabilite.git
 cd lab14-observabilite
 python scripts/setup.py
+docker compose config --quiet
 docker compose up -d --build --wait --wait-timeout 300
 docker compose ps
 ```
 
-Les mots de passe MySQL, la clé API, la clé Laravel et le mot de passe Grafana sont générés dans `.env`. Le script conserve tout fichier `.env` existant. Ce fichier n’est pas versionné. Les services de démonstration écoutent uniquement sur l’interface locale ; aucune base ni interface de monitoring n’est publiée sur Internet.
+La préparation génère `.env` avec les paramètres MySQL, `API_KEY`, `APP_KEY` et `GRAFANA_PASSWORD`, sans les afficher. Un fichier existant est conservé. Ce fichier ne doit pas être versionné. Les ports sont liés à 127.0.0.1 ; les incidents restent dans ce laboratoire isolé.
 
 | Service | Adresse locale | Utilisation |
 | --- | --- | --- |
-| Grafana | http://localhost:3000 | Compte `admin`, mot de passe `GRAFANA_PASSWORD` du `.env` |
+| Grafana | http://localhost:3000 | Compte admin, mot de passe local du .env |
 | Prometheus | http://localhost:9090 | Cibles, requêtes PromQL et alertes |
-| Spring | http://localhost:8080/swagger-ui/index.html | Documentation et essais HTTP |
-| Express | http://localhost:3001/api-docs | Documentation ; le port 3000 est réservé à Grafana |
-| Laravel | http://localhost:8000/api/documentation | Documentation de l’API |
-| Loki | http://localhost:3100/ready | Disponibilité du stockage de logs |
-| Tempo | http://localhost:3200/ready | Disponibilité du stockage de traces |
-| Alertmanager | http://localhost:9093 | Regroupement et transmission locale des alertes |
-| Récepteur local | http://localhost:8085 | Notifications de démonstration reçues |
+| Spring | http://localhost:8080/swagger-ui/index.html | API et documentation |
+| Express | http://localhost:3001/api-docs | API ; le port 3000 est réservé à Grafana |
+| Laravel | http://localhost:8000/api/documentation | API et documentation |
+| Loki | http://localhost:3100/ready | Disponibilité du stockage des logs |
+| Tempo | http://localhost:3200/ready | Disponibilité du stockage des traces |
+| Alertmanager | http://localhost:9093 | Regroupement et transmission des alertes |
+| Récepteur local | http://localhost:8085 | Notifications reçues dans la démonstration |
 
-## Instrumentation des applications
+Les routes produit conservent `Authorization: Bearer <API_KEY>`. Les métriques sont collectées par le réseau Compose. Les routes d’incident exigent également la clé et ne sont activées que par `LAB_INCIDENTS_ENABLED=true`.
 
-Spring utilise Actuator, Micrometer et le registre Prometheus sur `/actuator/prometheus`. Les durées HTTP et la mémoire JVM sont instrumentées. Micrometer Tracing et OpenTelemetry exportent les spans OTLP vers Tempo. Les journaux structurés sont écrits sur stdout et dans le fichier collecté par Alloy.
+## 2. Les trois piliers et l’architecture
 
-Express expose `/metrics` avec `prom-client`, un compteur HTTP et des histogrammes de latence HTTP et SQL. Les routes sont normalisées : un identifiant produit ne crée pas une nouvelle série temporelle. Pino émet des logs JSON sans corps, clés API ni en-têtes d’authentification. L’instrumentation OpenTelemetry est chargée avant Express et les clients HTTP.
+| Pilier | Question traitée | Outils et exemple |
+| --- | --- | --- |
+| Métriques | Combien de requêtes, quel délai, quelles ressources ? | Prometheus, débit HTTP et mémoire |
+| Journaux | Quel événement s’est produit et à quel moment ? | Logs JSON, Alloy et Loki |
+| Traces | Quels services une requête a-t-elle traversés ? | OpenTelemetry, Micrometer Tracing et Tempo |
 
-Laravel expose `/metrics`. Un middleware mesure les requêtes et le temps SQL obtenu par l’écouteur Eloquent. Les compteurs et les compartiments d’histogramme sont conservés dans un fichier verrouillé, afin de partager les mesures entre requêtes et processus PHP-FPM. Ce stockage est adapté au laboratoire, avec un seul conteneur PHP ; Redis ou un collecteur dédié serait préférable pour plusieurs réplicas. Le temps SQL affiché est le temps SQL cumulé par requête HTTP, et non une moyenne par instruction SQL.
+```mermaid
+flowchart TD
+ A["API Spring, Express et Laravel"] --> P["Prometheus : métriques et règles"]
+ A --> L["Alloy puis Loki : journaux"]
+ A --> T["Tempo : traces OTLP"]
+ P --> G["Grafana : tableaux de bord"]
+ L --> G
+ T --> G
+ P --> N["Alertmanager puis récepteur local"]
+```
 
-Les routes métier conservent leur authentification Bearer. Les points de collecte des métriques restent accessibles à Prometheus sur le réseau interne. La route d’incident Spring et la route de chaînage Express exigent également la clé API et ne sont activées que lorsque `LAB_INCIDENTS_ENABLED=true`.
+Prometheus collecte toutes les **5 secondes** et évalue les alertes toutes les 5 secondes. Les sources et dashboards Grafana sont provisionnés au démarrage : aucune configuration manuelle n’est nécessaire pour connecter Prometheus, Loki et Tempo.
 
-## Configuration de la supervision
+## 3. Instrumentation et fichiers
 
-`observability/prometheus/prometheus.yml` collecte les trois API toutes les 5 secondes. Les sources Prometheus, Loki et Tempo et le dashboard sont provisionnés automatiquement dans Grafana. Ouvrir **Dashboards → Projet Backend - Observabilité → Backend — Métriques, logs et alertes**.
+| Technologie ou service | Mise en œuvre | Fichier principal |
+| --- | --- | --- |
+| Spring | Actuator, Micrometer, histogrammes HTTP, JVM et OTLP | [application.properties](spring-api/src/main/resources/application.properties), [pom.xml](spring-api/pom.xml) |
+| Express | prom-client, compteurs HTTP, histogrammes HTTP/SQL, logs Pino et OpenTelemetry | [observability.js](express-api/src/observability.js) |
+| Laravel | Middleware HTTP, temps SQL et métriques partagées entre processus | [PrometheusMetrics.php](laravel-api/app/Services/PrometheusMetrics.php) |
+| Prometheus | Trois cibles et règles d’alerte | [prometheus.yml](observability/prometheus/prometheus.yml), [alerts.yml](observability/prometheus/alerts.yml) |
+| Grafana | Dashboards et sources provisionnés | [Dashboards](observability/grafana/dashboards/), [sources](observability/grafana/provisioning/datasources/) |
+| Journaux | Collecte de fichiers JSON et stockage Loki | [Alloy](observability/alloy/config.alloy), [Loki](observability/loki.yml) |
+| Traces | Réception OTLP et stockage Tempo | [tempo.yml](observability/tempo.yml) |
+| Notifications | Alertmanager vers le récepteur du Compose | [alertmanager.yml](observability/alertmanager.yml) |
 
-Alloy lit les fichiers JSON via trois volumes en lecture seule et les envoie à Loki. Il ne reçoit pas le socket Docker. Les identifiants de traces restent dans le contenu des journaux ; ils ne deviennent pas des labels Loki à forte cardinalité. Loki utilise un index TSDB et le schéma v13. Métriques, logs et traces sont conservés pendant 24 heures dans cette configuration locale.
+Spring expose `/actuator/prometheus` ; Express et Laravel exposent `/metrics`. Les routes sont normalisées : chaque identifiant produit ne crée pas une série temporelle distincte.
 
-La route `/api/lab/chain` d’Express appelle la santé Spring en propageant le contexte de trace. Une requête permet ainsi de vérifier une trace traversant deux services. Le taux d’échantillonnage est de 10 % ; le test injecte un contexte parent échantillonné pour une vérification déterministe.
+Laravel conserve les métriques dans un fichier verrouillé pour les partager entre processus PHP-FPM. Le temps SQL Laravel représente le temps cumulé par requête HTTP. Il ne faut pas l’interpréter comme le temps moyen d’une instruction SQL. Plusieurs réplicas nécessiteraient un stockage partagé ou un collecteur adapté.
 
-## Alertes et notifications locales
+## 4. PromQL et lecture des tableaux de bord
+
+Dans Grafana, ouvrir **Dashboards → Projet Backend - Observabilité → Backend — Métriques, logs et alertes**.
+
+| Mesure | Requête ou interprétation |
+| --- | --- |
+| Disponibilité | `up{job=~"spring|express|laravel"}` : 1 si collecte réussie |
+| Débit Express | `sum(rate(http_requests_total{application="express"}[1m]))` |
+| Débit Spring | `sum(rate(http_server_requests_seconds_count{application="spring"}[1m]))` |
+| Mémoire JVM | `sum(jvm_memory_used_bytes{area="heap"})` |
+| Mémoire Node | `process_resident_memory_bytes{application="express"}` |
+| Latence SQL Node P95 | `histogram_quantile(0.95,sum by(le)(rate(sql_query_duration_seconds_bucket{application="express"}[1m])))` |
+| Alertes actives | `ALERTS{alertstate="firing"}` |
+
+Les compteurs cumulés se lisent avec `rate` ou `increase`, pas comme un débit instantané. Les histogrammes permettent de suivre la distribution et les requêtes lentes. Le P95 ne se déduit pas de la moyenne. Une cible à 1 prouve que la collecte répond, pas que tous les parcours utilisateur respectent un objectif de latence.
+
+## 5. Journaux, LogQL et corrélation
+
+Alloy lit les fichiers JSON de trois volumes en lecture seule et les envoie à Loki. Il n’a pas accès au socket Docker. Dans Grafana Explore, sélectionner Loki puis utiliser :
+
+```logql
+{application=~"spring|express|laravel"}
+```
+
+Filtrer ensuite l’application, l’intervalle de temps et le statut de l’événement. Les événements JSON d’Express contiennent notamment méthode, route, statut, durée et identifiant de trace. Les journaux Spring permettent de retrouver l’erreur volontaire du scénario de validation.
+
+Les identifiants de trace restent dans le corps des événements, sans devenir des labels Loki à forte cardinalité. Les logs n’incluent ni corps sensibles ni en-têtes d’autorisation.
+
+## 6. Traces distribuées
+
+La route Express `/api/lab/chain` appelle la santé Spring et propage le contexte de trace. La validation injecte un parent échantillonné, attend la trace dans Tempo et contrôle qu’elle contient les deux services.
+
+Le taux normal d’échantillonnage est de **10 %**. Le parent échantillonné rend le test déterministe ; il ne transforme pas toutes les requêtes en traces. Le scénario prouve une trace Express vers Spring, pas l’instrumentation exhaustive de tous les accès SQL ni de tous les services.
+
+La [preuve de trace publiée](docs/validation/02-trace-distribuee.json) retire les métadonnées d’infrastructure du runner. Les relations entre spans restent conservées.
+
+## 7. Alertes et scénarios exécutés
 
 | Alerte | Condition | Attente avant déclenchement |
 | --- | --- | --- |
-| `BackendIndisponible` | Une cible Prometheus ne répond plus | 15 secondes |
-| `ErreursHTTP5xx` | Plus de 5 % de réponses 5xx sur une fenêtre de 5 minutes | 30 secondes |
-| `MemoireNodeElevee` | RSS Node supérieure à 85 % de la limite de 512 Mio | 2 minutes |
+| BackendIndisponible | Une cible répond avec `up == 0` | 15 secondes |
+| ErreursHTTP5xx | Plus de 5 % de 5xx sur une fenêtre de 5 minutes | 30 secondes |
+| MemoireNodeElevee | RSS Node supérieure à 85 % de 512 Mio | 2 minutes |
 
-Le délai d’attente et la fenêtre d’analyse sont deux paramètres distincts. Les alertes sont évaluées par Prometheus, visibles dans Prometheus et dans le panneau Grafana `ALERTS`, puis envoyées à Alertmanager. Son webhook vise uniquement `notification-sink` dans le Compose. Aucun courriel, message Slack ou webhook externe n’est envoyé.
+La fenêtre de calcul et la durée `for` sont distinctes. Les règles sont vérifiées par **promtool**. Les alertes passent par Alertmanager et arrivent au récepteur local du Compose. Aucun courriel ni message externe n’est envoyé.
 
-## Validation après exécution
+### Validation fonctionnelle et incidents
 
-Depuis la racine du projet, sous PowerShell :
+Depuis la racine :
 
 ```powershell
 python scripts/valider-windows.py
 ```
 
-Ce script charge la clé API localement, sans l’afficher, puis vérifie successivement : trois cibles disponibles, une trace Node vers Spring dans Tempo, 60 secondes à 100 requêtes/seconde sur Express, l’erreur 500 volontaire de Spring, les logs des trois API dans Loki, l’alerte 5xx, l’arrêt du frontal Laravel, l’alerte de disponibilité, la réception des deux notifications locales et le rétablissement de Laravel. Le débit réellement obtenu est mesuré ; un résultat inférieur à 90 requêtes/seconde fait échouer la validation. Les 500 du scénario d’incident sont attendus et distingués des erreurs de charge.
+Le script lit la clé localement, puis vérifie :
 
-Les résultats JSON réels sont écrits dans `results/observability`. Le script ne prétend pas avoir exécuté une étape simplement parce que sa commande existe.
+1. Trois cibles Prometheus disponibles et une trace Express vers Spring.
+2. Charge Express pendant 60 secondes à 100 requêtes/seconde, avec contrôle du débit réellement obtenu.
+3. Erreurs 500 volontaires de Spring et déclenchement de l’alerte 5xx.
+4. Présence des logs des trois API et recherche de l’erreur dans Loki.
+5. Arrêt Laravel, alerte d’indisponibilité et réception des deux notifications.
+6. Redémarrage Laravel et retour des trois cibles disponibles.
 
-En CI, le JAR Spring produit par les tests est téléchargé comme artefact du même workflow et copié dans la cible Docker `prebuilt`. Le lancement Windows utilise par défaut la cible `production`, qui compile les sources.
+La [validation détaillée](docs/VALIDATION.md) conserve les réponses réelles de chaque scénario. La charge historique documentée a produit **6 000 requêtes en 59,99 secondes, 100,01 req/s, aucune erreur**. Les erreurs 500 injectées sont distinguées des erreurs du test de charge.
 
-Le workflow `Validation observabilite` exécute les tests Java, Node et PHP, puis construit et démarre le Compose et effectue ces scénarios sans pause. Les journaux et résultats sont conservés en artefacts. Les [résultats vérifiés de la livraison](docs/VALIDATION.md) comprennent les mesures, les incidents, les alertes et le rétablissement.
+L’alerte mémoire est configurée et validée syntaxiquement ; elle n’a pas été artificiellement déclenchée. Cette limite est explicitement conservée.
+
+## 8. Tests exécutés, rapports et reproduction
+
+L’[exécution complète du 4 décembre](docs/verification-http/EXECUTION.md) a réussi : suites applicatives, Docker, promtool, **54 contrôles HTTP**, puis incidents, alertes et rétablissement.
+
+| Suite ou scénario | Résultat exécuté | Rapport |
+| --- | --- | --- |
+| JUnit / Spring | 4 tests, aucun échec | [XML](docs/rapports/spring.xml) |
+| Node / Express | 6 tests, aucun échec | [XML](docs/rapports/express.xml) |
+| PHPUnit / Laravel | 4 tests, aucun échec | [XML](docs/rapports/laravel.xml) |
+| Contrat HTTP des trois API | 54 contrôles réussis | [JSON](docs/verification-http/resultats.json), [XML](docs/verification-http/contrat-http.xml) |
+| Collecte, trace, charge, logs, alertes et rétablissement | Scénarios réussis | [Tableau et preuves](docs/VALIDATION.md) |
+
+Les XML sont issus des artefacts natifs du même workflow ; seules les propriétés machine et sorties techniques annexes sont retirées, sans modification des cas, statuts ou durées. Les chemins absolus du runner ont été remplacés par des chemins relatifs au projet.
+
+Pour rejouer uniquement le contrat fonctionnel après démarrage :
+
+```powershell
+$ligne = Get-Content .env | Where-Object { $_ -like "API_KEY=*" }
+$env:API_KEY = $ligne.Substring(8)
+$env:EXPRESS_PORT = "3001"
+python verification/contrat_http.py
+Remove-Item Env:API_KEY
+Remove-Item Env:EXPRESS_PORT
+```
+
+Le [workflow de validation](.github/workflows/validation.yml) exécute les suites avant le build et les scénarios d’observabilité sans pause. Le JAR provient des tests de la même exécution. Les rapports sont conservés même en cas d’échec.
+
+## 9. Diagnostic, réflexion et limites
+
+Une cible indisponible demande de vérifier le conteneur, son réseau et le point de collecte. Une cible disponible mais lente demande de corréler débit, latence et ressources. Une erreur 5xx se recherche dans Loki, puis dans Tempo si un identifiant de trace existe. Après rétablissement, attendre plusieurs collectes et vérifier le retour des cibles.
+
+```powershell
+docker compose logs --tail 50 spring-api express-api laravel-php laravel-api
+docker compose logs --tail 50 alloy loki tempo
+docker compose exec -T prometheus promtool check config /etc/prometheus/prometheus.yml
+docker compose down
+```
+
+`down` conserve les volumes ; `down -v` efface volontairement les données du laboratoire. Les métriques, logs et traces ont une rétention de 24 heures. Leur stockage local convient à la démonstration. En production, définir des SLO, adapter la rétention et les droits d’accès, et séparer stockage et génération de charge.
+
+Les trois piliers se complètent : les métriques localisent un symptôme, les logs décrivent ses événements et une trace corrèle les appels. Ni une absence d’erreurs sous charge ni une collecte réussie ne garantit seule la qualité de service.
+
+## 10. Correspondance des 21 étapes
+
+| Étapes | Réalisation et preuve |
+| --- | --- |
+| 1–3 : prérequis, piliers et architecture | Sections 1–2 et schéma de collecte |
+| 4–6 : instrumentation des trois API | Section 3 et liens vers les sources |
+| 7–8 : Prometheus et PromQL | Cibles, règles, exemples et interprétation en section 4 |
+| 9–12 : Compose et Grafana | docker-compose.yml et dashboards provisionnés |
+| 13–15 : Loki, collecte et exploration | Alloy sans socket Docker, LogQL et preuve de logs |
+| 16 : traçage | Contexte propagé Express vers Spring et preuve Tempo |
+| 17 : alertes | Trois règles, promtool et notifications locales |
+| 18 : validation et charge | Scénarios exécutés, mesures et rapports |
+| 19 : approfondissement et réflexion | Analyse et limites en section 9 |
+| 20–21 : livrables, résumé et conclusion | README, configurations, rapports natifs, résultats et cinq captures |
+
+Le [rapport d’architecture](RAPPORT.md) complète cette documentation.
 
 ## Captures après exécution
 
@@ -107,27 +226,3 @@ Cette première vue conserve l’état transitoire de démarrage : Spring appara
 La trace distribuée est vérifiée dans le [rapport de validation](docs/VALIDATION.md). Sa réponse JSON est conservée après retrait des métadonnées d’infrastructure du serveur de test.
 
 
-## Commandes utiles
-
-```powershell
-docker compose logs --tail 50 spring-api
-docker compose logs --tail 50 alloy loki tempo
-docker compose exec -T prometheus promtool check config /etc/prometheus/prometheus.yml
-docker compose stop
-docker compose up -d
-```
-
-`docker compose down` conserve les volumes. `docker compose down -v` efface volontairement les seules données de ce laboratoire. Les tests d’incident doivent rester dans cet environnement isolé. Pour des captures montrant les deux alertes, utiliser le script interactif et attendre sa seconde pause.
-
-## Limites et approfondissement
-
-Les images sont épinglées à des versions définies ; les dépendances doivent être réévaluées avant une mise en production. Le stockage local de Loki et Tempo et les ressources du Compose conviennent à une démonstration. Les alertes mémoire sont configurées mais le test n’alloue pas artificiellement presque toute la mémoire du conteneur. Une trace distribuée à deux services ne constitue pas une mesure de toutes les dépendances SQL. Les logs JSON apportent une recherche structurée et une corrélation plus simples, au prix d’un volume et d’un coût de traitement supplémentaires.
-
-## Références
-
-- [Consignes du Lab 14](https://mliaedu.toubkalit.com/student/courses/53/labs/515)
-- [Métriques Spring Boot](https://docs.spring.io/spring-boot/3.5/reference/actuator/metrics.html)
-- [Traçage Spring Boot](https://docs.spring.io/spring-boot/3.5/reference/actuator/tracing.html)
-- [Instrumentation OpenTelemetry Node.js](https://opentelemetry.io/docs/zero-code/js/)
-- [Collecte de fichiers avec Alloy](https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.file/)
-- [Règles d’alerte Prometheus](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)

@@ -1,0 +1,12 @@
+<testsuites>
+  <testsuite name="laravel-api/phpunit.xml" tests="4" assertions="14" errors="0" failures="0" skipped="0" time="0.277476">
+    <testsuite name="Feature" tests="4" assertions="14" errors="0" failures="0" skipped="0" time="0.277476">
+      <testsuite name="Tests\Feature\ProductApiTest" file="laravel-api/tests/Feature/ProductApiTest.php" tests="4" assertions="14" errors="0" failures="0" skipped="0" time="0.277476">
+        <testcase name="test_authentication_required" file="laravel-api/tests/Feature/ProductApiTest.php" line="23" class="Tests\Feature\ProductApiTest" classname="Tests.Feature.ProductApiTest" assertions="1" time="0.190927" />
+        <testcase name="test_crud_and_price" file="laravel-api/tests/Feature/ProductApiTest.php" line="28" class="Tests\Feature\ProductApiTest" classname="Tests.Feature.ProductApiTest" assertions="8" time="0.031679" />
+        <testcase name="test_invalid_payload" file="laravel-api/tests/Feature/ProductApiTest.php" line="38" class="Tests\Feature\ProductApiTest" classname="Tests.Feature.ProductApiTest" assertions="2" time="0.010719" />
+        <testcase name="test_health_and_documentation_generation" file="laravel-api/tests/Feature/ProductApiTest.php" line="44" class="Tests\Feature\ProductApiTest" classname="Tests.Feature.ProductApiTest" assertions="3" time="0.044152" />
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,16 @@
+<testsuites>
+	<testcase name="refus sans clé et avec une clé invalide" time="0.040957" classname="test" />
+	<testcase name="CRUD et modification du prix" time="0.023399" classname="test" />
+	<testcase name="validation et précision des montants" time="0.015951" classname="test" />
+	<testcase name="documentation et santé" time="0.012952" classname="test" />
+	<testcase name="erreur SQL sans fuite technique" time="0.008188" classname="test" />
+	<testcase name="métriques HTTP et SQL avec routes normalisées" time="0.013354" classname="test" />
+	
+	
+	
+	
+	
+	
+	
+	
+</testsuites>
