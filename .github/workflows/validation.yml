@@ -31,6 +31,11 @@ jobs:
         run: docker compose up -d --build --wait --wait-timeout 300
       - name: Verifier la configuration Prometheus
         run: docker compose exec -T prometheus promtool check config /etc/prometheus/prometheus.yml
+      # Contrat fonctionnel avant les incidents : ne pas confondre 5xx voulus et régressions.
+      - name: Vérifier les 54 contrôles du contrat HTTP
+        run: |
+          set -a; source .env; set +a
+          EXPRESS_PORT=3001 python3 verification/contrat_http.py
       - name: Executer les incidents et verifier les signaux
         run: |
           set -a

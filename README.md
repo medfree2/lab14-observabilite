@@ -1,5 +1,9 @@
 # Lab 14 — Monitoring et observabilité des API backend
 
+## Rapport et vérification du contrat
+
+Le [rapport complet de ce laboratoire](RAPPORT.md) explique les choix, les preuves d’exécution et les limites. La [suite HTTP complémentaire](verification/contrat_http.py) vérifie **54 contrôles** sur les trois API démarrées avec MySQL : accès refusés, validation, prix zéro, précision, relecture, PATCH, PUT et suppression. Les rapports JSON/XML sont conservés dans les artefacts de validation, sous `results/contracts/`. Son état est lié au commit exécuté ; un script ajouté n’est pas une preuve de réussite.
+
 Ce projet reprend les trois API produit du Lab 13 et ajoute une supervision réelle : métriques Prometheus, dashboards Grafana, logs JSON centralisés dans Loki par Alloy, traces OpenTelemetry dans Tempo et alertes transmises à un récepteur local de démonstration.
 
 ## Démarrage sous Windows
