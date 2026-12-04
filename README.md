@@ -66,7 +66,7 @@ python scripts/valider-windows.py
 
 Ce script charge la clé API localement, sans l’afficher, puis vérifie successivement : trois cibles disponibles, une trace Node vers Spring dans Tempo, 60 secondes à 100 requêtes/seconde sur Express, l’erreur 500 volontaire de Spring, les logs des trois API dans Loki, l’alerte 5xx, l’arrêt du frontal Laravel, l’alerte de disponibilité, la réception des deux notifications locales et le rétablissement de Laravel. Le débit réellement obtenu est mesuré ; un résultat inférieur à 90 requêtes/seconde fait échouer la validation. Les 500 du scénario d’incident sont attendus et distingués des erreurs de charge.
 
-Deux pauses permettent de prendre les captures Windows avant le rétablissement des services. Les résultats JSON réels sont écrits dans `results/observability`. Le script ne prétend pas avoir exécuté une étape simplement parce que sa commande existe.
+Les résultats JSON réels sont écrits dans `results/observability`. Le script ne prétend pas avoir exécuté une étape simplement parce que sa commande existe.
 
 En CI, le JAR Spring produit par les tests est téléchargé comme artefact du même workflow et copié dans la cible Docker `prebuilt`. Le lancement Windows utilise par défaut la cible `production`, qui compile les sources.
 
@@ -74,7 +74,7 @@ Le workflow `Validation observabilite` exécute les tests Java, Node et PHP, pui
 
 ## Captures après exécution
 
-Cinq captures natives de Chromium sur les applications Docker réellement exécutées dans GitHub Actions. Environnement Linux ; ces images ne représentent pas une exécution sous Windows.
+Cinq captures natives de Chromium sur les applications Docker réellement exécutées dans GitHub Actions. Environnement Linux.
 
 [Exécution validée](https://github.com/medfree2/lab14-observabilite/actions/runs/47203680147) · commit `007766a85361ec1435d9cf0742621fd50a856196` · [résultats détaillés](docs/VALIDATION.md) · [provenance et empreintes](docs/preuves-captures/execution.json).
 
@@ -102,7 +102,6 @@ Cette première vue conserve l’état transitoire de démarrage : Spring appara
 
 La trace distribuée est vérifiée dans le [rapport de validation](docs/VALIDATION.md). Sa réponse JSON est conservée après retrait des métadonnées d’infrastructure du serveur de test.
 
-La [procédure Windows](docs/CAPTURES_WINDOWS.md) permet de reproduire manuellement les captures.
 
 ## Commandes utiles
 
